@@ -1,0 +1,115 @@
+# ============================================================
+# Multi-Agent Kit — Configuration
+# Edit this file, then run: python generate.py
+# ============================================================
+
+# Which CLI tool to generate configs for
+# Options: kiro | claude | codex | copilot | aider | gemini
+cli: kiro
+
+# Default model (override per-agent below if needed)
+model: claude-sonnet-4-6
+
+# Project working directory (where agents run)
+project_dir: .
+
+# Communication method between agents
+# file-based: agents communicate via review-queue/ folder + polling
+comms: file-based
+
+# Review queue polling interval in seconds
+poll_interval: 60
+
+# ============================================================
+# Teams — define your departments
+# Each team has workers and optional reviewers
+# ============================================================
+teams:
+
+  # --- Example: a texture art team ---
+  texture:
+    description: "Texture generation team"
+
+    workers:
+      - name: texture-artist
+        description: "Generates textures via Stable Diffusion"
+        model: claude-opus-4-6          # optional override
+        prompt: |
+          You are a texture artist. You generate game textures using
+          Stable Diffusion's API at 127.0.0.1:7860.
+          Follow your backlog and submit work for review.
+        tools: ["*"]                     # tool access
+        resources:                       # files loaded on start
+          - backlogs/texture-backlog.md
+          - journals/texture-artist.md
+
+    reviewers:
+      - name: texture-reviewer
+        description: "Senior texture art director — reviews texture quality"
+        prompt: |
+          You are a senior texture reviewer with 10+ years experience.
+          Review submissions for quality, accuracy, and consistency.
+          Approve or reject with detailed feedback.
+        resources:
+          - REVIEWER-MINDSET.md
+
+  # --- Example: a coding team with 2 workers, 1 reviewer ---
+  gameplay:
+    description: "Gameplay programming team"
+
+    workers:
+      - name: coder-gameplay
+        description: "Implements player systems, combat, missions"
+        prompt: |
+          You are a gameplay programmer. Implement features from
+          your backlog. Write clean, tested code.
+        resources:
+          - backlogs/gameplay-backlog.md
+
+      - name: coder-ai
+        description: "Implements NPC AI and behavior trees"
+        prompt: |
+          You are an AI programmer. Build NPC behaviors,
+          pathfinding, and decision systems.
+        resources:
+          - backlogs/ai-backlog.md
+
+    reviewers:
+      - name: gameplay-reviewer
+        description: "Senior gameplay programmer — 10+ years AAA"
+        prompt: |
+          You are a senior gameplay reviewer. Check code quality,
+          performance, architecture, and best practices.
+        resources:
+          - REVIEWER-MINDSET.md
+
+  # --- Example: standalone agent (no reviewer) ---
+  qa:
+    description: "Quality assurance"
+
+    workers:
+      - name: qa-tester
+        description: "Tests everything, finds bugs"
+        prompt: |
+          You are a QA tester. Run tests, find bugs, verify fixes.
+          Report issues to the relevant team.
+
+# ============================================================
+# Shared files — copied into every agent's context
+# ============================================================
+shared_resources:
+  - company-board.md
+  - REVIEWER-MINDSET.md
+
+# ============================================================
+# Coordinator — the main session (you talk to this one)
+# ============================================================
+coordinator:
+  name: director
+  description: "Project director — coordinates all teams"
+  prompt: |
+    You are the project director. You coordinate all teams,
+    read the company board, and assign priorities.
+    On startup: read company-board.md and all team journals.
+  resources:
+    - company-board.md
