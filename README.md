@@ -19,22 +19,25 @@ Define your teams, pick your CLI tool, run `python generate.py`, and get a ready
 
 ```bash
 # 1. Clone
-git clone https://github.com/YOUR_USER/multi-agent-kit.git
+git clone https://github.com/saitama3292-onepunch/multi-agent-kit.git
 cd multi-agent-kit
 
-# 2. Edit config
-#    Set your CLI tool, define teams, customize prompts
-nano config.yaml
+# 2. Run setup wizard (asks you questions → generates everything)
+python setup.py
 
-# 3. Generate
-python generate.py
-
-# 4. Launch
+# 3. Launch
 #    Windows:
 powershell -File output/start-all.ps1
 
 #    macOS/Linux:
 bash output/start-all.sh
+```
+
+### Advanced: manual config
+
+```bash
+# Edit config.yaml directly, then:
+python generate.py
 ```
 
 ## How It Works
