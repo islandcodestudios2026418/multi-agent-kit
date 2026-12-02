@@ -19,7 +19,7 @@ Define your teams, pick your CLI tool, run `python generate.py`, and get a ready
 
 ```bash
 # 1. Clone
-git clone https://github.com/islandcodestudios2026418/multi-agent-kit.git
+git clone https://github.com/saitama3292-onepunch/multi-agent-kit.git
 cd multi-agent-kit
 
 # 2. Run setup wizard (asks you questions → generates everything)
