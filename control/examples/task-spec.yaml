@@ -1,0 +1,59 @@
+# Task YAML Spec v1
+# Location: ~/tasks/<agent-name>/current.yaml
+# Consumed by: smart-loop.ps1
+# Produced by: Jarvis (future) or manually
+
+# === Required Fields ===
+agent: my-project              # Which agent runs this
+project: my-project            # For graph logging
+task_id: proj-001              # Unique ID for tracking
+
+title: "Fix Excel AR column order" # Human-readable title
+description: |
+  The receivable Excel output has columns in wrong order after adding 
+  the new tax type. Fix generate_excel() to use explicit column_order list.
+
+# === Done Criteria (ALL must be true to mark complete) ===
+done_criteria:
+  - type: file_contains
+    path: src/excel_writer.py
+    pattern: "column_order"
+    
+  - type: tests_pass
+    command: "pytest tests/ -q"
+    
+  - type: reviewer_approved
+    queue: ~/my-project/review-queue/approved/
+    
+  - type: file_exists
+    path: ~/my-project/review-queue/approved/proj-001.json
+
+# === Constraints ===
+max_iterations: 8                 # Hard stop. Escalate after this.
+max_rejects: 3                    # 3 reviewer rejects on same issue = stall
+timeout_minutes: 120              # Wall clock max for entire task
+
+# === Context for Agent ===
+context_files:                    # Loaded at start of each iteration
+  - ~/context/my-project-decisions.md
+  - ~/my-project/review-queue/rejected/  # If any exist, load them
+
+start_msg: |
+  Read ~/context/my-project-decisions.md for context.
+  Your task: {title}
+  {description}
+  Submit to review-queue/pending/ when done.
+
+continue_msg: |
+  CONTINUING task: {title}
+  Progress so far (read progress.md for details):
+  Iteration: {iteration}/{max_iterations}
+  Previous result: {last_result}
+  {description}
+
+# === Metadata ===
+category: data-format             # For graph_recall before starting
+priority: high                    # high/medium/low
+created_at: 2026-07-01T14:00:00+08:00
+assigned_at: 2026-07-01T14:00:00+08:00
+status: active                    # active, done, stalled, escalated

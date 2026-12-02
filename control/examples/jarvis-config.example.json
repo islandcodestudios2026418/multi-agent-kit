@@ -1,0 +1,24 @@
+{
+    "scan_interval_seconds": 300,
+    "escalation_dir": "~/tasks/escalations",
+    "summary_dir": "~/tasks/summaries",
+    "stall_thresholds": {
+        "no_progress_minutes": 60,
+        "max_escalations_per_day": 10
+    },
+    "daily_summary_time": "23:00",
+    "agents": {
+        "my-project": {
+            "task_dir": "~/tasks/my-project",
+            "backlog": "~/tasks/my-project/backlog.yaml",
+            "work_dir": "~/my-project",
+            "priority": "high"
+        },
+        "my-project-reviewer": {
+            "task_dir": "~/tasks/my-project-reviewer",
+            "backlog": "~/tasks/my-project-reviewer/backlog.yaml",
+            "work_dir": "~/my-project",
+            "priority": "medium"
+        }
+    }
+}

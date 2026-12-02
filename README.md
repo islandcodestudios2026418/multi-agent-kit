@@ -19,7 +19,7 @@ Define your teams, pick your CLI tool, run `python generate.py`, and get a ready
 
 ```bash
 # 1. Clone
-git clone https://github.com/saitama3292-onepunch/multi-agent-kit.git
+git clone https://github.com/islandcodestudios2026418/multi-agent-kit.git
 cd multi-agent-kit
 
 # 2. Run setup wizard (asks you questions → generates everything)
@@ -39,6 +39,10 @@ bash output/start-all.sh
 # Edit config.yaml directly, then:
 python generate.py
 ```
+
+## Control layer (`control/`)
+
+`generate.py` builds the team; `control/` keeps it on task: a supervisor loop, per-task loops with machine-checked done-criteria, a circuit breaker, and escalation to a human. See [control/README.md](control/README.md) for the diagram and details.
 
 ## How It Works
 
